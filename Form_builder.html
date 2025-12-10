@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Crefter</title>
+
+    <style>
+        #oc {
+            padding: 3px 5px;
+            background-color: white;
+            border: 1px solid white;
+            border-radius: 5px;
+        }
+
+        #oc:hover {
+            background-color: black;
+            color: white;
+            border: 1px solid white;
+            box-shadow: 2px 2px 3px white;
+        }
+
+        #sel {
+            padding: 3px 5px;
+            border-radius: 5px;
+        }
+
+        #sel:hover {
+            background-color: black;
+            color: white;
+            border: 1px solid white;
+            box-shadow: 2px 2px 3px white;
+        }
+
+        .part1,
+        .part2,
+        .part3,
+        .part4,
+        .part5,
+        .part6,
+        .part7 {
+            display: flex;
+            width: 80%;
+            height: fit-content;
+            margin: 5px;
+            border-radius: 10px;
+        }
+
+        .p1 {
+            width: 50%;
+            display: flex;
+            margin: 0px 10px;
+            /* border: 1px solid red; */
+            /* background-color: pink; */
+        }
+
+        .p2 {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            margin: 0px 10px;
+            position: relative;
+            /* border: 1px solid yellow; */
+            /* background-color: lightblue; */
+        }
+
+        .sub,
+        .ns {
+            margin: 30px auto;
+            padding: 7px 10px;
+            background-color: aliceblue;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 3px 5px 5px rgba(108, 107, 107, 0.74);
+        }
+
+        .sub:hover {
+            background-color: black;
+            color: white;
+            box-shadow: 2px 2px 3px white;
+        }
+
+        .ns:hover {
+            background-color: black;
+            color: white;
+            box-shadow: 2px 2px 3px white;
+        }
+
+        .main {
+            width: 80%;
+            height: 100vh;
+            background-color: black;
+            color: white;
+            padding: 20px;
+            border-radius: 30px;
+            box-shadow: 5px 5px 8px gray;
+            /* margin: 0px auto; */
+            /* text-align: center; */
+        }
+
+        .mpart1 {
+            width: 80%;
+            background-color: orange;
+            color: black;
+            border-radius: 20px;
+            padding: 10px;
+            box-shadow: 7px 8px 7px rgba(251, 182, 54, 0.646);
+            /* margin: 0px auto; */
+        }
+
+        .delt {
+            position: absolute;
+            right: 0px;
+            top: 5%;
+            background-color: whitesmoke;
+            border: none;
+            padding: 3px 5px;
+            border-radius: 4px;
+            box-shadow: 3px 3px 4px rgba(128, 128, 128, 0.822);
+        }
+
+        .delt:hover {
+            background-color: red;
+            color: white;
+            box-shadow: 3px 3px 4px rgba(255, 255, 255, 0.852);
+            border: 2px solid white;
+        }
+
+        input {
+            height: 18px;
+            border-radius: 5px;
+            border: 2px solid brown;
+            padding: 4px 6px;
+        }
+
+        .btn1 {
+            height: 24px;
+            margin: 0px 30px;
+            background-color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 4px 5px;
+            box-shadow: 3px 3px 4px rgba(150, 145, 145, 0.852)
+        }
+
+        .btn1:hover {
+            border: 2px solid brown;
+            color: brown;
+            box-shadow: 3px 3px 4px rgba(165, 42, 42, 0.904);
+        }
+
+        .add,
+        .dn {
+            background-color: white;
+            border: 2px solid white;
+            border-radius: 5px;
+            padding: 2px 3px;
+            box-shadow: 3px 3px 4px rgba(150, 145, 145, 0.852);
+            margin: 3px 2px;
+        }
+
+        .add:hover {
+            border: 2px solid brown;
+            color: brown;
+            box-shadow: 3px 3px 4px rgba(165, 42, 42, 0.904);
+        }
+
+        .dn:hover {
+            border: 2px solid brown;
+            color: brown;
+            box-shadow: 3px 3px 4px rgba(165, 42, 42, 0.904);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main">
+        <h1>Form Crafters</h1>
+        <!-- <form action=""> -->
+
+        <select name="select" id="sel" onchange="select(this)">
+            <option value="text">Text</option>
+            <option value="number">Number</option>
+            <option value="email">Email</option>
+            <option value="checkbox">Checkbox</option>
+            <option value="radio">Radio</option>
+            <option value="select">Select</option>
+            <option value="submit">Submit</option>
+        </select>
+
+        <button onclick="fun1()" id="oc">click</button>
+        <p id="ps">Please choose the section from above that you would like to add to your form.</p>
+
+        <div class="mpart1">
+            <h2 id="fd">CREAT YOUR FORM</h2>
+            <!-- <div class="part1">
+            <div class="p1">    
+            <label for="text"></label>
+            <input type="text" name="" id="inp1" placeholder="label">
+            <button class="btn1">Done</button>
+            <div class="res"></div>
+            </div>
+            <div class="p2">
+            <input type="text" name="" id="inp11">
+            <button class="delt">X</button>
+            </div>
+            
+            </div> -->
+        </div>
+        <!-- </form> -->
+    </div>
+
+
+
+    <script>
+
+        let select = () => {
+            let f1 = document.querySelector("#sel").value;
+            ////console.log(f1);
+            let f12 = document.querySelector(".mpart1");
+            ////console.log(f12);
+        }
+
+
+
+        var count = 0;
+        function fun1() {                                          //click button
+            let f1 = document.querySelector("#sel").value;
+            ////console.log(f1);
+            let f11 = document.createElement("form");
+            let f12 = document.querySelector(".mpart1");
+            ////console.log(f12);
+            if (f1 == "text") {
+                count++;
+                ////console.log(count);
+                let f14 = document.createElement("div")
+                f14.classList.add("part1");
+                let p1Content = `
+                <label for="text" id="lab"></label>
+                <input type="text" name="input1" placeholder="label">
+                <button class="btn1" onclick="fun2(this)">Done</button>`;
+                let p2Content = `
+                <label for="text"></label>
+                <input type="text" name="input2" placeholder="Text">
+                <button class="delt" onclick="fun3(this)">X</button>`;
+                f14.innerHTML = `
+                <div class="p1">
+                    ${p1Content}
+                </div>
+                <div class="p2">
+                    <div>${p2Content}</div>
+                </div>`;
+                f12.appendChild(f14);
+                // f14.innerHTML = `
+                // <label for="text"></label>
+                // <input type="text" name="" id="inp1" placeholder="label">
+                // <button class="btn1" onclick="fun2(this)">Done</button>
+                // <input type="text" name="" id="inp11" placeholder="Text">
+                // <button class="delt" onclick="fun3(this)">X</button>`
+                // f12.appendChild(f14);
+            } else if (f1 == "number") {
+                count++;
+                let f14 = document.createElement("div")
+                f14.classList.add("part2");
+                let p1Content = `
+                <label for="text"></label>
+                <input type="text" name="input1" placeholder="label">
+                <button class="btn1" onclick="fun2(this)">Done</button>`;
+                let p2Content = `
+                <label for="text"></label>
+                <input type="number" name="input2" placeholder="Number">
+                <button class="delt" onclick="fun3(this)">X</button>`;
+                f14.innerHTML = `
+                <div class="p1">
+                    ${p1Content}
+                </div>
+                <div class="p2">
+                    <div>${p2Content}</div>
+                </div>`;
+                f12.appendChild(f14);
+            } else if (f1 == "email") {
+                let f14 = document.createElement("div")
+                f14.classList.add("part3");
+                let p1Content = `
+                <label for="text"></label>
+                <input type="text" name="input1" placeholder="label">
+                <button class="btn1" onclick="fun2(this)">Done</button>`;
+                let p2Content = `
+                <label for="text"></label>
+                <input type="email" name="input2" placeholder="Email">
+                <button class="delt" onclick="fun3(this)">X</button>`;
+                f14.innerHTML = `
+                <div class="p1">
+                    ${p1Content}
+                </div>
+                <div class="p2">
+                    <div>${p2Content}</div>
+                </div>`;
+                f12.appendChild(f14);
+            } else if (f1 == "checkbox") {
+                let f14 = document.createElement("div")
+                f14.classList.add("part4");
+                let p1Content = `
+                <label for="text"></label>
+                <input type="text" name="input1" placeholder="label">
+                <button class="btn1" onclick="fun2(this)">Done</button>`;
+                let p2Content = `
+                <label for="text"></label>
+                <input type="text" name="input2" placeholder="Text">
+                <button class="delt" onclick="fun3(this)">X</button>`;
+                let p3Content = `
+                <button class="add" onclick="fun4(this)">Add</button>
+                <button class="dn" onclick="fun5(this)">Done</button>`;
+                f14.innerHTML = `
+                <div class="p1">
+                    ${p1Content}
+                </div>
+                <div class="p2">
+                    <div>${p2Content}</div>
+                    <div class="adone">${p3Content}</div>
+                    <div></div>
+                </div>`;
+                f12.appendChild(f14);
+            } else if (f1 == "radio") {
+                let f14 = document.createElement("div")
+                f14.classList.add("part5");
+                let p1Content = `
+                <label for="text"></label>
+                <input type="text" name="input1" placeholder="label">
+                <button class="btn1" onclick="fun2(this)">Done</button>`;
+                let p2Content = `
+                <label for="text"></label>
+                <input type="text" name="input2" placeholder="Text">
+                <button class="delt" onclick="fun3(this)">X</button>`;
+                let p3Content = `
+                <button class="add" onclick="fun6(this)">Add</button>
+                <button class="dn" onclick="fun5(this)">Done</button>`;
+                f14.innerHTML = `
+                <div class="p1">
+                    ${p1Content}
+                </div>
+                <div class="p2">
+                    <div>${p2Content}</div>
+                    <div class="adone">${p3Content}</div>
+                    <div class="op"></div>
+                </div>`;
+                f12.appendChild(f14);
+            } else if (f1 == "select") {        //city
+                let f14 = document.createElement("div")
+                f14.classList.add("part6");
+                let p1Content = `
+                <label for="text"></label>
+                <input type="text" name="input1" placeholder="label">
+                <button class="btn1" onclick="fun2(this)">Done</button>`;
+                let p2Content = `
+                <label for="text"></label>
+                <input type="select" name="input2" placeholder="Text">
+                <button class="delt" onclick="fun3(this)">X</button>`;
+                let p3Content = `
+                <button class="add" onclick="fun7(this)">Add</button>
+                <button class="dn" onclick="fun5(this)">Done</button>`;
+                let p4Content = `
+                 <select name="select" class="sel">
+                 <option value="">-----------</option>`;
+                f14.innerHTML = `
+                <div class="p1">
+                    ${p1Content}
+                </div>
+                <div class="p2">
+                    <div>${p2Content}</div>
+                    <div class="adone">${p3Content}</div>
+                    <div></div>
+                    <div>${p4Content}</div>
+                </div>`;
+                f12.appendChild(f14);
+            } else if (f1 == "submit") {
+                let f14 = document.createElement("div")
+                var sub = confirm("Is your form compelete ?");
+                ////console.log(sub);
+                f14.classList.add("part7");
+                if (sub == true) {
+                    f14.innerHTML = `
+                <button class="sub" onclick="fun8(this)">Submit</button>`
+                    f12.appendChild(f14)
+                };
+            }
+        }
+
+        let fun2 = (btn) => {               //done
+            var parent = btn.parentElement;
+            ////console.log(parent)
+            var inp = parent.children[1];
+            ////console.log(inp);
+            var val = inp.value;
+
+            inp.remove();
+            btn.remove();
+
+            var lab = parent.children[0];
+            lab.innerHTML = val + " : "
+        }
+
+
+        let fun3 = (btn) => {        // X button
+            ////console.log(btn);
+            btn.parentElement.parentElement.parentElement.remove();
+        }
+
+
+        let fun4 = (btn) => {                                       //add
+            var parent = btn.parentElement.parentElement;
+            ////console.log(parent);
+            var inp = parent.children[0];
+            ////console.log(inp);
+            var inp1 = inp.children[1]
+            ////console.log(inp1);
+            var val = inp1.value;
+            ////console.log(val);
+            var lab = parent.children[2];
+            ////console.log(lab);
+            lab.innerHTML += `
+            <label for ="${val}"></label>
+            <input type="Checkbox" class="cb" value="${val}">` + val;
+            // inp1.value = ""; 
+        }
+
+        let fun5 = (btn) => {              //done (add,done)
+            var parent = btn.parentElement.parentElement;
+            ////console.log(parent)
+            var inp = parent.children[0];
+            ////console.log(inp);
+            var inp11 = inp.children[1];
+            var inp1 = parent.children[1];
+            ////console.log(inp1);
+            var val = inp.value;
+
+            inp11.remove();
+            inp1.remove()
+            btn.remove();
+        }
+
+        let fun6 = (btn) => {                                       //add
+            var parent = btn.parentElement.parentElement;
+            ////console.log(parent);
+            var inp = parent.children[0];
+            ////console.log(inp);
+            var inp1 = inp.children[1]
+            ////console.log(inp1);
+            var val = inp1.value;
+            ////console.log(val);
+            var lab = parent.children[2];
+            ////console.log(lab);
+            lab.innerHTML += `
+            <label for ="${val}"></label>
+            <input type="radio" name="gender" class="rad" value="${val}">` + val;
+
+            // inp1.value = "";
+        }
+
+        let fun7 = (btn) => {
+            var parent = btn.parentElement.parentElement;
+            //console.log(parent);
+            var inp = parent.children[0];
+            //console.log(inp);
+            var inp1 = inp.children[1]
+            //console.log(inp1);
+            var val = inp1.value;
+            //console.log(val);
+            var lab = parent.children[3];
+            //console.log(lab);
+            var lab1 = lab.children[0]
+            //console.log(lab1)
+            lab1.innerHTML += `
+                <select name="select">
+                <option value="${val}" name="">${val}</option>`;
+
+            // inp1.value = "";
+        }
+
+
+        let fun8 = (btn) => {                          //submit
+
+            var backcolor = document.getElementsByClassName("mpart1");
+            for (var a of backcolor) {
+                console.log(a);
+                a.style.backgroundColor = "gray";
+                a.style.color = "white";
+                a.style.boxShadow = "5px 5px 9px white";
+            }
+
+            var inp5 = document.getElementsByClassName("delt");
+            for (var re of inp5) {
+                re.style.display = "none"
+            }
+
+            var rem = document.querySelector("#sel");
+            var rem1 = document.querySelector("#oc");
+            var rem2 = document.querySelector("#ps");
+
+            rem.remove();
+            rem1.remove();
+            rem2.remove();
+            btn.remove();
+
+            var de = document.getElementById("fd");
+            de.innerHTML = `FILL YOUR DETAILS`;
+
+            let f12 = document.querySelector(".mpart1");
+            var newSub = document.createElement("div");
+            newSub.classList.add("part7");
+            newSub.innerHTML = `
+            <button class="ns" onclick="fun9(this)">Submit</button>`;
+            f12.appendChild(newSub);
+
+        }
+
+
+        var email_regex = /^\w+@[a-zA-Z_]+?\.[a-zA-Z]{2,3}$/;
+
+        let fun9 = (btn) => {                                   //submit 2
+
+            var de = document.getElementById("fd");
+            var backcolor = document.getElementsByClassName("mpart1");
+            for (var a of backcolor) {
+                console.log(a);
+                a.style.backgroundColor = "rgb(163, 96, 500)";
+                a.style.boxShadow = "7px 7px 9px violet";
+            }
+            var sle = document.querySelectorAll("select");
+
+
+            var eArr = [];
+            var par1;
+            var count = 0;
+
+            var inpp = document.querySelectorAll("input");
+            for (var iput of inpp) {
+                console.log(iput);
+                if (iput.type == "text") {
+                    //console.log(iput.value);
+                    // if (iput.value.trim().length == 0){
+                    //     //console.error("Error");
+                    //     de.style.display = "flex";
+                    // } else {
+                    de.innerHTML = "DATA SUBMITTED";
+                    var val = iput.value;
+                    var par = iput.parentElement;
+                    par.innerHTML = val;
+                    iput.style.display = "none";
+
+                    // }
+                } else if (iput.type == "number") {
+                    // if (iput.value.trim().length == 0) {
+                    //     //console.error("Error");
+                    //     de.style.display = "flex";
+                    // } else {
+                    de.innerHTML = "DATA SUBMITTED";
+                    var val = iput.value;
+                    var par = iput.parentElement;
+                    par.innerHTML = val;
+                    iput.style.display = "none";
+                    // }
+                } else if (iput.type == "email") {
+                    // if (iput.value.trim().length == 0) {
+                    //     //console.error("Error");
+                    //     de.style.display = "flex";
+                    // }else if(iput.value.match(email_regex) == null){
+                    //     de.style.display = "flex";
+                    // }else {
+                    de.innerHTML = "DATA SUBMITTED";
+                    var val = iput.value;
+                    var par = iput.parentElement;
+                    par.innerHTML = val;
+                    iput.style.display = "none";
+                    // }
+                } else if (iput.type == "checkbox") {
+                    count++;
+                    if (iput.checked) {
+                        de.innerHTML = "DATA SUBMITTED";
+                        var val = iput.value;
+                        par1 = iput.parentElement;
+                        var val = iput.value;
+                        eArr.push(val);
+                    }
+                    // else {
+                    //     //console.error("Error");
+                    //     de.style.display = "flex";
+                    // }
+                } else if (iput.type == "radio") {
+                    if (iput.checked) {
+                        de.innerHTML = "DATA SUBMITTED";
+                        var val = iput.value;
+                        var par = iput.parentElement;
+                        par.innerHTML = val;
+                        iput.style.display = "none";
+                    }
+                    //    else{
+                    //     //console.error("Error");
+                    //     de.style.display = "flex";
+                    //    }
+                }
+            }
+            if (count > 0) {
+                par1.innerHTML = eArr.join(", ");
+            }
+
+            for (var sele of sle) {
+                console.log(sele);
+                var val = sele.value;
+                console.log(val);
+                var par = sele.parentElement;
+                par.innerHTML = val;
+                sele.style.display = "none";
+
+            }
+            btn.remove();
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>
